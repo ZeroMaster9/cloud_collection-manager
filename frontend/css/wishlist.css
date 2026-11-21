@@ -1,0 +1,100 @@
+/* Wishlist page. The colours, inputs, header and layout come from style.css;
+   this file only fits the Wishlist markup (plain sections and buttons) into
+   the same design. */
+
+.wishlist-page section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.wishlist-page section > p { color: var(--muted); margin: -.4rem 0 1rem; }
+
+.wishlist-page form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem; }
+.wishlist-page form > label { flex: 1 1 11rem; }
+.wishlist-page label > select#collections { margin-top: .1rem; }
+#collection-title + label { max-width: 26rem; }
+#access { margin: .75rem 0 0; color: var(--muted); font-size: .9rem; }
+
+/* Buttons: the same look as .btn-primary and .btn-secondary */
+.wishlist-page button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-weight: 600;
+  font-size: .87rem;
+  line-height: 1;
+  min-height: 2.45rem;
+  padding: .6rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color .15s, border-color .15s;
+}
+.wishlist-page button:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+.wishlist-page button.secondary { background: var(--surface); color: var(--text); border-color: var(--line-strong); }
+.wishlist-page button.secondary:hover:not(:disabled) { background: var(--subtle); }
+.wishlist-page button:disabled { opacity: .55; cursor: progress; }
+.buttons { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+/* The header already has a Sign out button once signed in. */
+body.signed-in .wishlist-page #sign-out { display: none; }
+
+.wishlist-page details { margin-top: 1rem; }
+.wishlist-page details form { margin-top: .8rem; }
+.wishlist-page summary { cursor: pointer; font-weight: 600; color: var(--accent); font-size: .9rem; }
+
+/* Filters sit above the list, separated by a line, like the Catalogue. */
+#filters { padding-bottom: 1.1rem; border-bottom: 1px solid var(--line); }
+
+.entry-list { list-style: none; padding: 0; margin: 0; }
+.entry-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  padding: .85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.entry-list li:last-child { border-bottom: none; }
+.entry-list strong { display: block; overflow-wrap: anywhere; font-weight: 650; }
+.entry-list p { margin: .15rem 0 0; color: var(--muted); font-size: .87rem; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.entry-list .buttons button { min-height: 2rem; padding: .4rem .7rem; font-size: .8rem; }
+#entries > p { color: var(--muted); margin: 1rem 0 0; }
+
+/* Messages use the same style as the other pages. */
+#notice {
+  margin: 0 0 1.25rem;
+  padding: .7rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--success-soft);
+  color: var(--success);
+  border: 1px solid #bfe3cf;
+  font-weight: 600;
+  font-size: .9rem;
+}
+#notice[data-error="true"] { background: var(--danger-soft); color: var(--danger); border-color: #f4c7c3; }
+
+/* Budget planner result */
+#plan-result > p {
+  margin: 1rem 0 .5rem;
+  padding: .7rem 1rem;
+  background: var(--subtle);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+#plan-result h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 1rem 0 .4rem; }
+#plan-result ul { margin: 0; padding-left: 1.1rem; font-variant-numeric: tabular-nums; }
+#plan-result li { margin: .2rem 0; }
+
+@media (max-width: 34rem) {
+  .wishlist-page form > label { flex-basis: 100%; }
+}
